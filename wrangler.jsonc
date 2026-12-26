@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers static hosting. Build settings: branch main, deploy command "npx wrangler deploy".
+  "name": "trakelles-hair",
+  "compatibility_date": "2026-11-01",
+  "main": "worker.js",
+  // public/_redirects is Netlify's SPA rule. Cloudflare rejects it as a loop and does the same
+  // job with not_found_handling below, so it is left out of the upload.
+  "build": { "command": "npm run build && rm -f dist/_redirects" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    // Only .html addresses go through worker.js; every other request is a free static asset request.
+    "run_worker_first": ["/*.html"]
+  }
+}
