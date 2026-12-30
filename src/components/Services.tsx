@@ -30,7 +30,7 @@ export const Services: React.FC<ServicesProps> = ({ lang }) => {
 
       <div className="service-categories">
         {/* Men's Care Section with Barbering Spotlight */}
-        <div className="category-card men-category reveal active">
+        <div className="category-card men-category reveal active" data-depth="left">
           <div className="category-header">
             <h3>{t.menCare}</h3>
           </div>
@@ -44,27 +44,17 @@ export const Services: React.FC<ServicesProps> = ({ lang }) => {
           </div>
 
           {/* Barber Spotlight with Nikos Image - Positioned under the services list */}
-          <div className="barber-spotlight-card">
+          <div className="barber-spotlight-card" data-depth="layers">
             <div className="spotlight-image-wrapper">
+              <div className="layer-back" />
               <img
-                src="/images/nik.jpg"
+                className="layer-front"
+                src="/images/layers/nikos.webp"
+                width={700}
+                height={1050}
                 alt="Νίκος - Barbering &amp; Styling"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  const srcHistory = target.dataset.tried || '';
-                  if (!srcHistory.includes('Nik.JPG')) {
-                    target.dataset.tried = srcHistory + '|Nik.JPG';
-                    target.src = '/images/Nik.JPG';
-                  } else if (!srcHistory.includes('nikannbride.jpg')) {
-                    target.dataset.tried = srcHistory + '|nikannbride.jpg';
-                    target.src = '/images/nikannbride.jpg';
-                  } else if (!srcHistory.includes('NikAnnBride.JPG')) {
-                    target.dataset.tried = srcHistory + '|NikAnnBride.JPG';
-                    target.src = '/images/NikAnnBride.JPG';
-                  }
-                }}
               />
             </div>
             <div className="spotlight-text">
@@ -75,7 +65,7 @@ export const Services: React.FC<ServicesProps> = ({ lang }) => {
         </div>
 
         {/* Women's Care Section */}
-        <div className="category-card women-category reveal active">
+        <div className="category-card women-category reveal active" data-depth="right">
           <div className="category-header">
             <h3>{t.womenCare}</h3>
           </div>

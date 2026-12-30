@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Language } from './types';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
+import { HeroScroll } from './components/HeroScroll';
+import { useScrollDepth } from './hooks/useScrollDepth';
 import { Services } from './components/Services';
 import { Team } from './components/Team';
 import { Education } from './components/Education';
@@ -23,6 +24,8 @@ export const App: React.FC = () => {
   const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
 
+  useScrollDepth();
+
   const handleSelectLang = (newLang: Language) => {
     setLang(newLang);
     localStorage.setItem('trakellesLang', newLang);
@@ -41,7 +44,7 @@ export const App: React.FC = () => {
       />
 
       <main>
-        <Hero
+        <HeroScroll
           lang={lang}
           onOpenBooking={() => setIsBookingOpen(true)}
         />

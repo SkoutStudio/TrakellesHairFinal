@@ -21,27 +21,13 @@ export const Education: React.FC<EducationProps> = ({ lang }) => {
         {t.educationText && <p>{t.educationText}</p>}
       </div>
 
-      <div className="education-card reveal active">
+      <div className="education-card reveal active" data-depth="photo">
         <div className="education-image-container">
           <img
-            src="/images/nikanncert.png"
+            src="/images/layers/cert.webp"
             alt="Νίκος & Άννα - Πιστοποιήσεις & Σεμινάρια"
-            loading="eager"
+            loading="lazy"
             decoding="async"
-            onError={(e) => {
-              const target = e.target as HTMLImageElement;
-              const srcHistory = target.dataset.tried || '';
-              if (!srcHistory.includes('NikAnnCert.png')) {
-                target.dataset.tried = srcHistory + '|NikAnnCert.png';
-                target.src = '/images/NikAnnCert.png';
-              } else if (!srcHistory.includes('nikannbride.jpg')) {
-                target.dataset.tried = srcHistory + '|nikannbride.jpg';
-                target.src = '/images/nikannbride.jpg';
-              } else if (!srcHistory.includes('NikAnnBride.JPG')) {
-                target.dataset.tried = srcHistory + '|NikAnnBride.JPG';
-                target.src = '/images/NikAnnBride.JPG';
-              }
-            }}
           />
           <div className="education-badge">
             <Award size={16} />

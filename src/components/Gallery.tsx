@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Language, VideoItem } from '../types';
 import { translations } from '../translations';
 import { Play } from 'lucide-react';
@@ -62,6 +62,33 @@ export const Gallery: React.FC<GalleryProps> = ({ lang, onOpenVideo }) => {
     }
   ];
 
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Play only the clips on screen, so phones do not decode all eight at once.
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) video.play().catch(() => undefined);
+        else video.pause();
+      });
+    });
+    gridRef.current?.querySelectorAll('video').forEach((video) => observer.observe(video));
+    return () => observer.disconnect();
+  }, []);
+
+  // Cards lean towards the mouse. Touch screens only get the scroll effect.
+  const handleTilt = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--tx', ((e.clientX - box.left) / box.width - 0.5).toFixed(3));
+    e.currentTarget.style.setProperty('--ty', ((e.clientY - box.top) / box.height - 0.5).toFixed(3));
+  };
+  const resetTilt = (e: React.PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.setProperty('--tx', '0');
+    e.currentTarget.style.setProperty('--ty', '0');
+  };
+
   return (
     <section id="gallery">
       <div className="section-head reveal active">
@@ -70,15 +97,17 @@ export const Gallery: React.FC<GalleryProps> = ({ lang, onOpenVideo }) => {
         <p>{t.galleryText}</p>
       </div>
 
-      <div className="video-gallery">
+      <div className="video-gallery" ref={gridRef}>
         {videos.map((item) => (
           <article
             key={item.id}
             className="video-card reveal active"
+            data-depth="card"
+            onPointerMove={handleTilt}
+            onPointerLeave={resetTilt}
             onClick={() => onOpenVideo(item.videoUrl)}
           >
             <video
-              autoPlay
               muted
               loop
               playsInline

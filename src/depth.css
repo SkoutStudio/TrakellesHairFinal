@@ -1,0 +1,274 @@
+/* ---------- Scroll hero ---------- */
+.hero-scroll {
+  --hero: 0;
+  position: relative;
+  height: 320vh;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080808;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: radial-gradient(circle at 68% 45%, rgba(212, 175, 55, calc(0.05 + var(--hero) * 0.15)), transparent 48%);
+}
+
+.hero-canvas {
+  position: absolute;
+  z-index: -2;
+  right: 5%;
+  bottom: 0;
+  height: 88%;
+  width: auto;
+  max-width: none;
+  /* The frames have a near-black background: lighten lets the glow show through it. */
+  mix-blend-mode: lighten;
+  transform: scale(calc(1 + var(--hero) * 0.02));
+  transform-origin: 50% 100%;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--bg) 0%, transparent 22%),
+    linear-gradient(90deg, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.35) 45%, transparent 60%);
+}
+
+.hero-panel {
+  position: absolute;
+  left: 7%;
+  top: 50%;
+  width: min(46%, 640px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% + 50px));
+  transition: opacity 0.5s ease, transform 0.6s ease, visibility 0s linear 0.5s;
+}
+
+.hero-scroll[data-step="1"] .hero-panel-1,
+.hero-scroll[data-step="2"] .hero-panel-2,
+.hero-scroll[data-step="3"] .hero-panel-3 {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+  transition: opacity 0.5s ease, transform 0.6s ease, visibility 0s;
+}
+
+.hero-panel h1,
+.hero-panel h2 {
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 0.92;
+  margin-bottom: 22px;
+}
+
+.hero-panel h1 {
+  font-size: clamp(54px, 7.4vw, 112px);
+  text-transform: uppercase;
+}
+
+.hero-panel h2 {
+  font-size: clamp(46px, 6vw, 92px);
+}
+
+.hero-panel h1 span,
+.hero-panel-3 h2 {
+  color: var(--gold2);
+}
+
+.hero-panel p {
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.65;
+  color: #eee;
+}
+
+.hero-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  color: var(--gold2);
+  opacity: calc(1 - var(--hero) * 12);
+  animation: hero-hint 1.8s ease-in-out infinite;
+}
+
+@keyframes hero-hint {
+  50% { transform: translateY(8px); }
+}
+
+/* ---------- Photos in two layers: studio backdrop behind, people in front ---------- */
+.layer-back {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 55% 35%, #b9b8c4, #7d7c88 75%);
+}
+
+.team-card .portrait {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  /* Open at the top, so heads can rise out of the frame. */
+  clip-path: inset(-60px 0 0 0 round 0 0 24px 24px);
+}
+
+.team-card .layer-back {
+  top: 21%;
+  border-radius: 24px;
+}
+
+.team-card .portrait .layer-front,
+.team-card .portrait:hover .layer-front {
+  position: absolute;
+  left: 0;
+  bottom: -5%;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  transition: none;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--p, 0) * 4%)) scale(calc(1.1 - var(--p, 0) * 0.05));
+}
+
+.depth-on .team-card .layer-back {
+  transform: translateY(calc(var(--p, 0) * -8px));
+}
+
+.spotlight-image-wrapper .layer-front,
+.barber-spotlight-card:hover .spotlight-image-wrapper .layer-front {
+  position: relative;
+  transition: none;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(2% + var(--p, 0) * 6%)) scale(1.08);
+}
+
+/* ---------- Cards that settle into place while scrolling ---------- */
+.depth-on .service-categories {
+  perspective: 1400px;
+}
+
+.depth-on [data-depth="left"],
+.depth-on [data-depth="right"] {
+  transform-origin: 50% 0;
+  transform:
+    translate3d(0, calc(var(--in, 0) * 60px), calc(var(--in, 0) * -160px))
+    rotateY(calc(var(--in, 0) * var(--turn)));
+}
+
+.depth-on [data-depth="left"] { --turn: 16deg; }
+.depth-on [data-depth="right"] { --turn: -16deg; }
+
+.depth-on .education-image-container img {
+  transform: translateY(calc(var(--p, 0) * 5%)) scale(1.12);
+}
+
+.depth-on .video-gallery {
+  perspective: 1300px;
+}
+
+.depth-on .video-card {
+  --lift: 0px;
+  transform:
+    translate3d(0, calc(var(--p, 0) * var(--lift)), calc(var(--in, 0) * -180px))
+    rotateX(calc(var(--in, 0) * 22deg + var(--ty, 0) * -10deg))
+    rotateY(calc(var(--tx, 0) * 12deg));
+  transition: border-color 0.3s ease;
+}
+
+.depth-on .video-card:nth-child(even) { --lift: 34px; }
+
+.depth-on .video-card video,
+.depth-on .video-card:hover video {
+  transform: translate(calc(var(--tx, 0) * -14px), calc(var(--p, 0) * 5%)) scale(1.12);
+  transition: none;
+}
+
+.depth-on .video-card .video-label,
+.depth-on .video-card .play-icon {
+  translate: calc(var(--tx, 0) * 16px) calc(var(--ty, 0) * 16px);
+}
+
+/* ---------- Phones: shorter hero, smaller angles ---------- */
+@media (max-width: 900px) {
+  .hero-scroll { height: 240vh; }
+
+  .hero-canvas {
+    right: auto;
+    left: 50%;
+    bottom: auto;
+    top: 64px;
+    height: 64%;
+    translate: -50% 0;
+  }
+
+  .hero-glow {
+    background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, calc(0.05 + var(--hero) * 0.15)), transparent 60%);
+  }
+
+  .hero-shade {
+    background: linear-gradient(to top, var(--bg) 29%, transparent 44%);
+  }
+
+  /* The first panel has more text over the picture, so it gets a darker backdrop. */
+  .hero-shade::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(to top, var(--bg) 34%, rgba(8, 8, 8, 0.7) 50%, transparent 66%);
+    transition: opacity 0.6s ease;
+  }
+  .hero-scroll[data-step="1"] .hero-shade::before { opacity: 1; }
+
+  .hero-panel {
+    left: 6%;
+    right: 6%;
+    top: auto;
+    bottom: 64px;
+    width: auto;
+    transform: translateY(40px);
+  }
+
+  .hero-scroll[data-step="1"] .hero-panel-1,
+  .hero-scroll[data-step="2"] .hero-panel-2,
+  .hero-scroll[data-step="3"] .hero-panel-3 {
+    transform: none;
+  }
+
+  .hero-panel h1, .hero-panel h2 { margin-bottom: 12px; }
+  .hero-panel .eyebrow { margin-bottom: 10px; letter-spacing: 3px; }
+  .hero-panel p { font-size: 16px; line-height: 1.5; }
+  .hero-panel .actions { margin-top: 20px; gap: 10px; }
+  .hero-panel .btn { padding: 13px 18px; font-size: 14px; }
+  .hero-hint { bottom: 14px; margin-left: -13px; }
+
+  .depth-on [data-depth="left"] { --turn: 7deg; }
+  .depth-on [data-depth="right"] { --turn: -7deg; }
+  .depth-on .video-card:nth-child(even) { --lift: 16px; }
+}
+
+/* ---------- Reduced motion: one still frame, no scrolling scene ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll { height: auto; }
+  .hero-stage { position: relative; }
+  .hero-hint { display: none; }
+  .hero-panel-1 { opacity: 1 !important; visibility: visible !important; transform: translateY(-50%) !important; }
+  .hero-panel-2, .hero-panel-3 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .hero-panel-1 { transform: none !important; }
+}

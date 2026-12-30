@@ -11,6 +11,11 @@ export const translations: Record<Language, Record<string, string>> = {
     
     heroEyebrow: 'Premium Hair Experience',
     heroText: 'Το στυλ που σου ταιριάζει. Ανδρικές και γυναικείες περιποιήσεις, σύγχρονο χρώμα, premium τεχνικές και προσωπική φροντίδα σε 3 καταστήματα στη Λέσβο.',
+    heroVideoAlt: 'Μακριά μαλλιά που αλλάζουν από σκούρο καστανό σε balayage',
+    heroStep2Title: 'Το χρώμα αλλάζει',
+    heroStep2Text: 'Από σκούρο καστανό, τούφα τούφα, προς το φως.',
+    heroStep3Title: 'Balayage',
+    heroStep3Text: 'Σκούρα ρίζα και μελί ξανθό στις άκρες.',
     bookBtn: 'Κλείσε Ραντεβού',
     galleryBtn: 'Δες Gallery',
 
@@ -123,6 +128,11 @@ export const translations: Record<Language, Record<string, string>> = {
 
     heroEyebrow: 'Premium Hair Experience',
     heroText: 'The style that fits you. Men’s and women’s hair services, modern color, premium techniques and personal care across 3 locations in Lesvos.',
+    heroVideoAlt: 'Long hair changing from dark brown to balayage',
+    heroStep2Title: 'The color shifts',
+    heroStep2Text: 'From dark brown, strand by strand, towards the light.',
+    heroStep3Title: 'Balayage',
+    heroStep3Text: 'Dark roots and honey blonde ends.',
     bookBtn: 'Book Appointment',
     galleryBtn: 'View Gallery',
 
